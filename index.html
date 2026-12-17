@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কপি বাটন</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            background-color: #f4f4f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap; /* জায়গা না হলে নিচে নেমে আসবে */
+            gap: 12px;
+            background: #ffffff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px; /* বড় স্ক্রিনে বেশি চওড়া হবে না */
+        }
+        #textToCopy {
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+            word-break: break-word; /* লেখা বড় হলেও কাটা পড়বে না */
+        }
+        #copyBtn {
+            padding: 8px 16px;
+            font-size: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap; /* বাটনের লেখা এক লাইনে থাকবে */
+        }
+        #copyBtn:hover {
+            background-color: #0056b3;
+        }
+
+        /* খুব ছোট স্ক্রিনের জন্য (৪০০px এর কম) */
+        @media (max-width: 400px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            #copyBtn {
+                width: 100%; /* বাটনটি পুরো জায়গা জুড়ে থাকবে, ক্লিক করতে সুবিধা হবে */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p id="textToCopy">AQ.Ab8RN6I9iOJzsiOB0eFoKAdQ8BlQCX83bf4yaeFLIZ5TXLmfTw</p>
+        <button id="copyBtn" onclick="copyText()">কপি করুন</button>
+    </div>
+
+    <script>
+        function copyText() {
+            const text = document.getElementById("textToCopy").innerText;
+            const btn = document.getElementById("copyBtn");
+
+            navigator.clipboard.writeText(text).then(() => {
+                btn.innerText = "কপি হয়েছে!";
+                btn.style.backgroundColor = "#28a745";
+
+                setTimeout(() => {
+                    btn.innerText = "কপি করুন";
+                    btn.style.backgroundColor = "#007bff";
+                }, 2000);
+            }).catch(err => {
+                console.error("কপি করতে সমস্যা হয়েছে: ", err);
+            });
+        }
+    </script>
+
+</body>
+</html>
